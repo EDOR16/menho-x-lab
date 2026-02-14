@@ -1,0 +1,222 @@
+.container {
+    height: calc(100vh - 70px - 3rem);
+    /* Adjust based on dashboard header/padding */
+    display: flex;
+    flex-direction: column;
+}
+
+.topBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.patientInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.backLink {
+    color: var(--primary);
+    font-weight: 500;
+    margin-right: 0.5rem;
+}
+
+.scanTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+.patientBadge {
+    background: var(--surface-hover);
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.workspace {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    min-height: 0;
+    /* Important for scrollable children */
+}
+
+.viewer {
+    flex: 1;
+    background: black;
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.viewerToolbar {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem;
+    display: flex;
+    gap: 0.5rem;
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: var(--radius);
+    z-index: 10;
+}
+
+.toolBtn {
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast);
+}
+
+.toolBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.activeTool {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.imageArea {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.mockImage {
+    width: 80%;
+    height: 80%;
+    background: linear-gradient(to bottom, #111, #222);
+    /* Mock scan background */
+    border-radius: 50% 50% 40% 40%;
+    /* vaguely head shaped */
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.05);
+}
+
+.placeholderText {
+    color: rgba(255, 255, 255, 0.2);
+    user-select: none;
+}
+
+.annotationBox {
+    position: absolute;
+    border: 2px solid var(--accent);
+    background: rgba(244, 63, 94, 0.1);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
+}
+
+.annotationLabel {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    background: var(--accent);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sidebar {
+    width: 350px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.sidebarSection {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebarTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--foreground);
+}
+
+.findingCard {
+    background: var(--surface-hover);
+    padding: 1rem;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+}
+
+.findingHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.findingType {
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.confidenceHigh {
+    color: var(--secondary);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.confidenceMed {
+    color: var(--primary);
+    /* Assuming primary is blue/neutral */
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.findingDesc {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+.notesInput {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: inherit;
+    resize: vertical;
+}
+
+.notesInput:focus {
+    outline: none;
+    border-color: var(--primary);
+}

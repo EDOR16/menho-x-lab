@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #137fec;
+  --color-background-dark: #101922;
+  --color-surface-dark: #1a242f;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@layer base {
+
+  html,
+  body {
+    @apply h-full m-0 p-0 overflow-x-hidden;
+    background-color: #101922;
+    color: #f1f5f9;
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: rgba(26, 36, 47, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(19, 127, 236, 0.3);
+  }
+
+  .ai-grid {
+    background-image: radial-gradient(rgba(19, 127, 236, 0.1) 1.5px, transparent 1.5px);
+    background-size: 30px 30px;
+  }
+
+  .medical-grid {
+    background-image: radial-gradient(rgba(19, 127, 236, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

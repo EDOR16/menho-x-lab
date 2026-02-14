@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,16370,e=>{"use strict";var t=e.i(43476);function c({children:e}){return(0,t.jsx)("div",{className:"min-h-screen bg-[#101922]",children:e})}e.s(["default",()=>c])}]);

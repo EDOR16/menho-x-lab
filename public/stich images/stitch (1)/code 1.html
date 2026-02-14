@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menho_X Lab | Secure Authentication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .medical-grid {
+            background-image: radial-gradient(rgba(19, 127, 236, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .glass-panel {
+            background: rgba(16, 25, 34, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(19, 127, 236, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen selection:bg-primary/30">
+<main class="flex min-h-screen">
+<!-- Left Side: Visual/Branding -->
+<section class="hidden lg:flex lg:w-1/2 relative flex-col justify-between p-12 overflow-hidden border-r border-primary/10">
+<div class="absolute inset-0 z-0">
+<img alt="Abstract medical visualization" class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="Abstract deep blue medical neural network visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnh0FRf0XnJnAWT3YbqSWBOBUKUCqIL7vkOC1d0PfEf7frHqaxxDt-PoVEhlKEGW7MT5y26YhVQmeB_QLzHMtReyVFDxS4eYm7KkPa-4UySe4sXNjTdGxOF4yTJ2fMqdsY53YInaeQ7Ou0HdBu52P_HJ8pXJ1sTWK1hM0WeiBCmSzxB3fJtUpRARgknAQdBW17jQPp6cxl6IBSjtkH_vMjTo6ghSskkUEEhBjktU_MLE2-hQoXGR5R2GiNRzrfMilIXTLt6_d2qh0"/>
+<div class="absolute inset-0 bg-gradient-to-br from-background-dark/90 via-background-dark/40 to-primary/20"></div>
+<div class="absolute inset-0 medical-grid opacity-30"></div>
+</div>
+<!-- Logo & Brand -->
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-outlined text-white">biotech</span>
+</div>
+<span class="text-2xl font-bold tracking-tight text-white">Menho_X <span class="text-primary">Lab</span></span>
+</div>
+<!-- Value Prop Overlay -->
+<div class="relative z-10 max-w-md">
+<div class="glass-panel p-8 rounded-xl">
+<h1 class="text-4xl font-bold leading-tight mb-4 text-white">
+                        Precision AI for <span class="text-primary">Modern Radiology</span>
+</h1>
+<p class="text-slate-300 text-lg mb-6">
+                        Securely manage medical imaging, schedule appointments, and leverage world-class AI diagnostics in one HIPAA-compliant platform.
+                    </p>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-icons-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-medium">99.9% Accuracy in AI Diagnostics</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-icons-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-medium">End-to-End Patient Data Encryption</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-icons-outlined text-primary text-sm">check_circle</span>
+<span class="text-sm font-medium">Real-time Collaboration for Radiologists</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust Badges Footer -->
+<div class="relative z-10 flex items-center gap-8 opacity-60">
+<div class="flex items-center gap-2">
+<span class="material-icons-outlined text-white">security</span>
+<span class="text-xs uppercase tracking-widest text-white">HIPAA Compliant</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-icons-outlined text-white">verified_user</span>
+<span class="text-xs uppercase tracking-widest text-white">ISO 27001</span>
+</div>
+</div>
+</section>
+<!-- Right Side: Interaction -->
+<section class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-24 bg-background-light dark:bg-background-dark">
+<div class="w-full max-w-md">
+<!-- Mobile Logo -->
+<div class="lg:hidden flex items-center gap-3 mb-10 justify-center">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-outlined text-white">biotech</span>
+</div>
+<span class="text-2xl font-bold tracking-tight dark:text-white">Menho_X <span class="text-primary">Lab</span></span>
+</div>
+<div class="mb-10 text-center lg:text-left">
+<h2 class="text-3xl font-bold mb-2">Welcome Back</h2>
+<p class="text-slate-500 dark:text-slate-400">Access your secure clinical workspace</p>
+</div>
+<!-- Auth Mode Tabs -->
+<div class="flex bg-slate-200 dark:bg-slate-800/50 p-1 rounded-xl mb-8">
+<button class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white dark:bg-primary shadow-sm text-slate-900 dark:text-white transition-all">
+                        Login
+                    </button>
+<button class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all">
+                        Sign Up
+                    </button>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-3 gap-4 mb-8">
+<button class="flex items-center justify-center py-3 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<img alt="Google" class="w-5 h-5" data-alt="Google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASJOboMia65DvT4yQQlOsRJgsyJ33tHohI1dJW-WMT1p2cY1c9qeaHASv4MqMFGzqc_d8gLsM5R6iWelsqlaVaYA-Ig95AMQmoSem0hxVufv3V3EN32hhL9W3ljxYNYdQd6ADfvxLfQN99Q5chj-f6MotjgDlDB6rhH6a2mxyiroUGQY2Hfa7MnglBsr_oHXvaG7lu3EIvGCejAPLxpgSNOm8H1sNdx2L9gSIyWIafc1OkKx6oZ-ey97ci6EaaXW2DNJ3CSl91tiE"/>
+</button>
+<button class="flex items-center justify-center py-3 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<img alt="Apple" class="w-5 h-5 dark:invert" data-alt="Apple logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzZ9YnO08Hv3SM1btCSNzf_tVZAlMSBaIGtRl48qiSaafV6oNDnckdCugOAmLJZtgrkx0PZpgfeQc6CKIioSsGlVodkl5mfaFRG4H9aHhnogRTiZWsb7S5mam3A_8DYhvnufL4eCcGpwv3Zvbj90Fplo-MsCwwW92lsCvTjnkK5EJ2FroNvOAaNVxt15j-KoMy27ZTULDTWASwcfItHzLrL_4-qT2-1NHgNvfUocxAn44BL5p31WQB8zliJKMGs7ZRquImfqlrjNQ"/>
+</button>
+<button class="flex items-center justify-center py-3 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<img alt="LinkedIn" class="w-5 h-5" data-alt="LinkedIn logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIO_mv6oAsfIRj80Md5dzVPbpLdD7EvP7M3BsTInxZJQqvz0xZ4FmDWTa_2kovSrI_pcqZmRgYxlZGC85UKR8_bXi0kxpXL_U3mtKoOO-m1E2HDZRoZGTKFpIi7Z2tGOXZFsucQQfNBSNQ0Cjb_Su0oQpY9XMHO1-lKrOyoAkMsmgfK9uMmVXjmY-7ymZ4pQ6cu_Ry09GfiySAuD-hYcbqjouSR9Fm6VU9Cdg27bftk3jJqWD9b1b7pb9nN_OqmAVMiD41wfXvaYk"/>
+</button>
+</div>
+<div class="relative mb-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-slate-200 dark:border-slate-800"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-background-light dark:bg-background-dark px-4 text-slate-500 dark:text-slate-500 tracking-widest font-medium">Or continue with email</span>
+</div>
+</div>
+<!-- Login Form -->
+<form class="space-y-5" onsubmit="return false;">
+<div class="space-y-1.5">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300" for="email">Email Address</label>
+<div class="relative">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
+<input class="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600" id="email" placeholder="dr.smith@hospital.com" type="email"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="text-sm font-medium text-slate-700 dark:text-slate-300" for="password">Password</label>
+<a class="text-xs font-semibold text-primary hover:text-primary/80 transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+<input class="w-full pl-11 pr-12 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" type="button">
+<span class="material-icons-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- Role Switch (Context Sensitive) -->
+<div class="flex gap-4 p-1 bg-slate-100 dark:bg-slate-800/30 rounded-lg">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="sr-only peer" name="role" type="radio" value="radiologist"/>
+<div class="text-center py-2 text-xs font-medium rounded-md peer-checked:bg-white dark:peer-checked:bg-slate-800 peer-checked:text-primary transition-all text-slate-500">Radiologist</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="sr-only peer" name="role" type="radio" value="patient"/>
+<div class="text-center py-2 text-xs font-medium rounded-md peer-checked:bg-white dark:peer-checked:bg-slate-800 peer-checked:text-primary transition-all text-slate-500">Patient</div>
+</label>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2 group" type="submit">
+                        Enter Lab
+                        <span class="material-icons-outlined text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8 text-center">
+<div class="flex items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-6">
+<span class="material-icons-outlined text-primary text-sm">verified</span>
+<span>Secured with AES-256 Multi-Layer Encryption</span>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400">
+                        Don't have an account yet? <a class="text-primary font-bold hover:underline decoration-2 underline-offset-4" href="#">Register Workspace</a>
+</p>
+</div>
+</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menho_X Lab | AI Radiology Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #137fec44;
+            border-radius: 10px;
+        }
+        .image-viewer-bg {
+            background: radial-gradient(circle, #1a2530 0%, #0a0e12 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 overflow-hidden font-display">
+<!-- Header Navigation -->
+<header class="h-16 border-b border-primary/10 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md flex items-center justify-between px-6 z-50 relative">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons text-white text-xl">biotech</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-primary">Menho_X <span class="text-slate-900 dark:text-white">Lab</span></h1>
+</div>
+<div class="h-6 w-px bg-primary/20"></div>
+<nav class="hidden md:flex items-center gap-4 text-sm font-medium">
+<span class="text-slate-400">Patient:</span>
+<span class="text-slate-900 dark:text-white">ID-4829-QX</span>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] uppercase font-bold tracking-wider">Priority Case</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-primary/5 border border-primary/20 rounded-lg px-3 py-1.5">
+<span class="material-icons text-primary text-sm mr-2">schedule</span>
+<span class="text-xs font-semibold">Next: 14:30 - Patient Consultation</span>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-all">
+<span class="material-icons text-sm">cloud_upload</span>
+                Upload New DICOM
+            </button>
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 overflow-hidden">
+<img alt="Doctor Profile" data-alt="Portrait of a male doctor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbRuuOghUP8wgLXHdAg1yc0ErAo5yQat3oqb2du9rTLsx_v--vDraHOtC45IMptFDFBtrg5-SrzkpN9G38GCGnj4IzxyvxMcfTYI6wGZ20-KmIC9UK0Zx08T3lULXwjSSCu7gVhb1Mdxwf8c5W5edgvvVsQoI-BGJT9g8kYxLOVa4u6MpiiACZ4DjKTNT9Q7aI1a7BoFDHDacU9snyNxvHOiGdI9UjDpu7JBGufTsQ_oicvQQmy1gtu3outaEz-LrO0P9iEfhjOpk"/>
+</div>
+</div>
+</header>
+<main class="flex h-[calc(100vh-4rem)]">
+<!-- Left Sidebar: History & Tools -->
+<aside class="w-64 border-r border-primary/10 flex flex-col bg-background-light dark:bg-background-dark/40">
+<div class="p-4 border-b border-primary/10">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Diagnostic Tools</h3>
+<div class="grid grid-cols-4 gap-2">
+<button class="aspect-square bg-primary text-white rounded flex items-center justify-center hover:bg-primary/80 transition-colors">
+<span class="material-icons text-xl">zoom_in</span>
+</button>
+<button class="aspect-square bg-primary/10 text-slate-400 rounded flex items-center justify-center hover:bg-primary/20 transition-colors">
+<span class="material-icons text-xl">straighten</span>
+</button>
+<button class="aspect-square bg-primary/10 text-slate-400 rounded flex items-center justify-center hover:bg-primary/20 transition-colors">
+<span class="material-icons text-xl">contrast</span>
+</button>
+<button class="aspect-square bg-primary/10 text-slate-400 rounded flex items-center justify-center hover:bg-primary/20 transition-colors">
+<span class="material-icons text-xl">invert_colors</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-4">Scan History</h3>
+<div class="space-y-3">
+<div class="group cursor-pointer">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden border-2 border-primary mb-2">
+<img alt="Current Scan" class="object-cover w-full h-full opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Chest X-ray medical image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTBZoaLVp_mPif0lb4xqkBjsnNkHnk88O0oKPMC2AU7f3s-Zh7vMqAueWPkCTwQ5Wchxz1iG_3BqfQiKyP-I68OdLqMJ14P-VUacGWv-rbFMO7Fuec7E525EWjtnXOESJIW7lm5ioKaRwz52QICh7G8RuOtX9FFOmBqUO6BlTJMFPHbKi1Dg7cAxp24o8lfUfuRTF3r02mIbCVGD2GaIckKLziIS5omDb8BkcSi4qZ3BGU3YDlZbO42TySTI-SxiKCDegjUYqM8rc"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="text-xs font-bold bg-primary text-white px-2 py-1 rounded">ACTIVE</span>
+</div>
+</div>
+<p class="text-xs font-semibold text-slate-200">Chest PA View</p>
+<p class="text-[10px] text-slate-500">Today, 09:15 AM</p>
+</div>
+<div class="group cursor-pointer opacity-50 hover:opacity-100 transition-opacity">
+<div class="w-full aspect-square rounded-lg overflow-hidden border border-primary/20 mb-2">
+<img alt="Previous Scan" class="object-cover w-full h-full" data-alt="Brain MRI scan imagery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChxBq3fS3_mCFUqXDrw3HksdIwZci8zeipUjo3FCHfrqb4jcCqobHdWCPo_yqFxXtytCB4kysqXsBHGzAtftRWdhKSO3BvVfqlEAPPFSDOU1rW8GBLY550igTJGaWKDsQDP9cTMgc-BuYamWwYItdZ-6klhFKgbDgg2itBJPL0WiY5uF5x42M9ZQ2vk5nMs5vsgRUyfIkOV5Yunk0JBfyo01iNVv-laREJSxxs3MP96Quwfn8HfcIHEbeSmvB5aeNaVuuNnoYu110"/>
+</div>
+<p class="text-xs font-semibold text-slate-400">Lateral Skull</p>
+<p class="text-[10px] text-slate-500">12 Oct 2023</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Viewer Area -->
+<section class="flex-1 flex flex-col image-viewer-bg relative">
+<!-- Annotation Overlays -->
+<div class="absolute top-8 left-8 p-4 border border-primary/30 bg-background-dark/60 backdrop-blur rounded-xl text-[10px] pointer-events-none">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-primary font-bold">AI ACTIVE ANALYSIS</span>
+</div>
+<p class="text-slate-400">FPS: 60</p>
+<p class="text-slate-400">Zoom: 1.25x</p>
+<p class="text-slate-400">DICOM Metadata: OK</p>
+</div>
+<!-- Central Image Display -->
+<div class="flex-1 flex items-center justify-center p-8 overflow-hidden">
+<div class="relative w-full max-w-2xl group">
+<img alt="Main Viewport" class="rounded shadow-2xl shadow-primary/20 w-full" data-alt="High contrast medical X-ray of chest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIDyxtLNeM27IqWeAEztuhNEp8_PNtPVoLTS45K3DAMnxEEG_zMLPitlroVEIbYLUoEzd2QPUxCZzLJTS_sJMtiHEmbs6cERZ8LpnMnBjT5AdEhoSBu6ACiKWLRhzpVZztpSd6RjTCCAdyLMMtfN7Gs5ycltcFWc9pmDSl-Wl05BM2mmqjM0zG1Rd7hAD1vzdS0-9QUFR4iUXqHeMXGUvUjg0ccGpalO2EFeIyg-RBNmkq2ZFpnk665jI4wZWnOCz9xVOh635QEw4"/>
+<!-- AI Bounding Box Placeholder -->
+<div class="absolute top-[35%] left-[25%] w-[150px] h-[100px] border-2 border-red-500 border-dashed rounded flex items-start justify-end p-1">
+<span class="bg-red-500 text-white text-[8px] font-bold px-1 rounded uppercase tracking-tighter">Anom-01</span>
+</div>
+<div class="absolute top-[55%] left-[60%] w-[120px] h-[80px] border-2 border-amber-500 border-dashed rounded flex items-start justify-end p-1">
+<span class="bg-amber-500 text-white text-[8px] font-bold px-1 rounded uppercase tracking-tighter">Anom-02</span>
+</div>
+</div>
+</div>
+<!-- Drag-and-Drop Hint (Floating) -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-background-dark/80 border border-primary/20 px-6 py-3 rounded-full backdrop-blur">
+<span class="material-icons text-primary">add_photo_alternate</span>
+<span class="text-sm font-medium text-slate-300">Drop more images to stack analysis</span>
+</div>
+</section>
+<!-- Right Sidebar: AI Insights -->
+<aside class="w-96 border-l border-primary/10 flex flex-col bg-background-light dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="p-5 border-b border-primary/10">
+<div class="flex items-center justify-between">
+<h2 class="font-bold text-lg flex items-center gap-2">
+<span class="material-icons text-primary">psychology</span>
+                        AI Insights
+                    </h2>
+<span class="text-[10px] bg-green-500/20 text-green-500 px-2 py-0.5 rounded-full font-bold">READY</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-5 space-y-6">
+<!-- Findings Section -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Detected Anomalies</h3>
+<!-- Anomaly Card -->
+<div class="p-4 rounded-xl bg-red-500/10 border border-red-500/30">
+<div class="flex justify-between items-start mb-2">
+<span class="text-red-500 font-bold text-sm">Anom-01: Pleural Effusion</span>
+<span class="text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded">98.4%</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-3">Abnormal accumulation of fluid in the pleural space detected in the left lower lobe area.</p>
+<div class="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full w-[98%]"></div>
+</div>
+</div>
+<!-- Anomaly Card -->
+<div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
+<div class="flex justify-between items-start mb-2">
+<span class="text-amber-500 font-bold text-sm">Anom-02: Vascular Congestion</span>
+<span class="text-[10px] font-bold bg-amber-500 text-white px-2 py-0.5 rounded">72.1%</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-3">Possible signs of early-stage vascular congestion in the hilar region. Further review advised.</p>
+<div class="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[72%]"></div>
+</div>
+</div>
+</div>
+<!-- Report Draft Section -->
+<div class="space-y-4 pt-4">
+<div class="flex justify-between items-center">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-500">Auto-Generated Report</h3>
+<button class="text-[10px] text-primary hover:underline flex items-center gap-1">
+<span class="material-icons text-xs">edit</span> Edit
+                        </button>
+</div>
+<div class="bg-background-dark/50 border border-primary/10 rounded-xl p-4">
+<p class="text-xs text-slate-400 leading-relaxed italic">
+                            "Chest X-ray shows significant blunting of the left costophrenic angle consistent with pleural effusion. Heart size appears within normal limits. Trachea is midline. No suspicious pulmonary masses identified..."
+                        </p>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-5 border-t border-primary/10 bg-background-light dark:bg-background-dark/90 flex flex-col gap-3">
+<button class="w-full py-3 rounded-lg bg-primary text-white font-bold text-sm hover:shadow-lg hover:shadow-primary/20 transition-all flex items-center justify-center gap-2">
+<span class="material-icons text-sm">verified</span>
+                    Finalize &amp; Send to Physician
+                </button>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2.5 rounded-lg border border-primary/20 text-xs font-semibold hover:bg-primary/5 flex items-center justify-center gap-2">
+<span class="material-icons text-sm">calendar_month</span>
+                        Schedule
+                    </button>
+<button class="py-2.5 rounded-lg border border-primary/20 text-xs font-semibold hover:bg-primary/5 flex items-center justify-center gap-2">
+<span class="material-icons text-sm">picture_as_pdf</span>
+                        Export
+                    </button>
+</div>
+</div>
+</aside>
+</main>
+<!-- Overlay Toolbar (Bottom Right) -->
+<div class="fixed bottom-6 right-96 mr-6 flex gap-2">
+<div class="bg-background-dark/80 backdrop-blur-md border border-primary/20 rounded-xl p-2 flex gap-1 shadow-2xl">
+<button class="w-10 h-10 rounded flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary/20">
+<span class="material-icons">info</span>
+</button>
+<button class="w-10 h-10 rounded flex items-center justify-center text-slate-400 hover:text-white hover:bg-primary/20">
+<span class="material-icons">settings</span>
+</button>
+<div class="w-px h-6 bg-primary/20 self-center mx-1"></div>
+<button class="w-10 h-10 rounded flex items-center justify-center text-primary bg-primary/10 font-bold text-xs">
+                3D
+            </button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,55 @@
+.navbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.navContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+}
+
+.navLinks {
+    display: flex;
+    gap: 2rem;
+    display: none;
+    /* Hidden on mobile by default */
+}
+
+.link {
+    font-weight: 500;
+    color: var(--foreground);
+    opacity: 0.8;
+    transition: opacity var(--transition-fast);
+}
+
+.link:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.authButtons {
+    display: flex;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .navLinks {
+        display: flex;
+    }
+}
