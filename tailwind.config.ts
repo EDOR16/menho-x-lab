@@ -12,18 +12,12 @@ const config: Config = {
             colors: {
                 primary: "#137fec",
                 "background-light": "#f6f7f8",
-                "background-dark": "#101922",
-                "surface-dark": "#1a242f",
-                "border-dark": "#2d3a4b",
+                "background-dark": "#000000", // Switch to Deep Black for maximum contrast
+                "surface-dark": "#0a0a0a",    // Slightly lighter black for cards
+                "border-dark": "#1a1a1a",     // Subtle charcoal borders
             },
             fontFamily: {
                 display: ["Space Grotesk", "sans-serif"],
-            },
-            borderRadius: {
-                DEFAULT: "0.25rem",
-                lg: "0.5rem",
-                xl: "0.75rem",
-                full: "9999px",
             },
         },
     },

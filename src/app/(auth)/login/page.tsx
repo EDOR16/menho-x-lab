@@ -12,34 +12,43 @@ export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
+    const [configError, setConfigError] = useState<string | null>(null);
 
-    const { loginWithGoogle, loginWithApple, loginWithLinkedIn } = useAuth();
+    const { loginWithGoogle } = useAuth();
 
     const handleLogin = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
+        setConfigError(null);
 
         const targetPath = role === 'radiologist' ? '/doctor' : '/patient';
 
         try {
             await signInWithEmailAndPassword(auth, email, password);
-            console.log("Connexion réussie");
             window.location.href = targetPath;
         } catch (error: any) {
-            const errCode = error.code || "";
-            const errMessage = error.message || "";
+            console.error("Firebase Auth Error Full:", error);
 
-            console.error("Login Error:", { errCode, errMessage });
+            // Extraction sécurisée des informations d'erreur
+            const errCode = error?.code || "unknown";
+            const errMessage = error?.message || "Une erreur inattendue est survenue.";
 
-            // SI LA CLÉ EST INVALIDE -> Bypass pour le développement
-            if (errCode.includes('api-key') || errMessage.includes('api-key') || errCode.includes('network')) {
-                console.warn("⚠️ Mode Démo : Erreur technique Firebase, accès autorisé.");
-                alert("SYSTÈME : Une erreur technique Firebase a été détectée (Clé API invalide), mais nous vous autorisons l'accès pour vos tests d'interface.");
-                window.location.href = targetPath;
-            } else if (errCode === 'auth/invalid-credential' || errCode === 'auth/user-not-found' || errCode === 'auth/wrong-password') {
-                alert("Identifiants incorrects. Veuillez vérifier votre email et mot de passe.");
+            console.error(`Firebase Auth Error Details: Code=[${errCode}], Message=[${errMessage}]`);
+
+            if (errCode === 'auth/invalid-credential' ||
+                errCode === 'auth/user-not-found' ||
+                errCode === 'auth/wrong-password' ||
+                errCode === 'auth/invalid-email') {
+                alert("Identifiants incorrects. Ce compte n'est probablement pas encore inscrit ou le mot de passe est faux.");
+            } else if (errCode.includes('api-key') || errCode.includes('invalid-api-key')) {
+                setConfigError("La Clé API Firebase est invalide. Veuillez vérifier votre fichier .env.");
+            } else if (errCode === 'auth/network-request-failed') {
+                setConfigError("Erreur réseau ou domaine non autorisé. Vérifiez votre connexion.");
+            } else if (errCode === 'auth/too-many-requests') {
+                alert("Trop de tentatives infructueuses. Le compte est temporairement bloqué. Réessayez plus tard.");
             } else {
-                alert("Erreur de connexion : " + errMessage);
+                // Si l'objet error est vide ({}), on affiche un message d'aide général
+                alert("Échec de l'autorisation. Détails : " + (errCode !== "unknown" ? errCode : "Vérifiez vos identifiants ou votre connexion."));
             }
         } finally {
             setLoading(false);
@@ -47,111 +56,62 @@ export default function LoginPage() {
     };
 
     return (
-        <main className="min-h-screen bg-[#101922] text-slate-100 flex flex-col items-center justify-center p-6 ai-grid relative overflow-hidden">
+        <main className="min-h-screen bg-black text-slate-100 flex flex-col items-center justify-center p-6 relative overflow-hidden">
             <div className="absolute inset-0 medical-grid opacity-10 pointer-events-none"></div>
 
             <div className="relative z-10 flex items-center gap-3 mb-10">
-                <div className="w-12 h-12 bg-[#137fec] rounded-xl flex items-center justify-center shadow-lg shadow-[#137fec]/20">
-                    <span className="material-icons text-white text-3xl">biotech</span>
+                <div className="w-12 h-12 relative overflow-hidden rounded-xl shadow-lg shadow-blue-500/10">
+                    <Image src="/logo.png" alt="Logo" fill className="object-cover" />
                 </div>
-                <span className="text-3xl font-bold tracking-tight text-white uppercase tracking-tighter">Menho_X <span className="text-[#137fec]">Lab</span></span>
+                <span className="text-3xl font-black italic tracking-tighter text-white">Menho_X <span className="text-[#137fec]">Lab</span></span>
             </div>
 
-            <section className="w-full max-w-[480px] bg-[#1a242f]/80 backdrop-blur-xl border border-white/5 rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative z-10">
-                <div className="text-center mb-8">
-                    <h1 className="text-3xl font-black text-white mb-2 tracking-tight uppercase tracking-widest">Sign In</h1>
-                    <p className="text-slate-400 font-medium text-sm">Secure Clinical Access</p>
+            <section className="w-full max-w-[480px] bg-[#050505] border border-white/10 rounded-[3rem] p-10 md:p-14 shadow-2xl relative z-10 transition-all hover:border-[#137fec]/30">
+                <div className="text-center mb-10">
+                    <h1 className="text-4xl font-black text-white mb-2 tracking-tighter italic">Sign In</h1>
+                    <p className="text-slate-500 font-black text-[10px] tracking-[0.4em]">Secure Access Required</p>
                 </div>
 
-                {/* Role Selector */}
-                <div className="flex p-1.5 bg-[#101922] rounded-2xl mb-8 border border-white/5">
-                    <button
-                        type="button"
-                        onClick={() => setRole('radiologist')}
-                        className={`flex-1 py-4 text-[9px] font-black uppercase tracking-[0.2em] rounded-xl transition-all ${role === 'radiologist' ? 'bg-[#137fec] text-white shadow-xl shadow-[#137fec]/30 scale-105' : 'text-slate-500 hover:text-white'}`}
-                    >
-                        Radiologist
-                    </button>
-                    <button
-                        type="button"
-                        onClick={() => setRole('patient')}
-                        className={`flex-1 py-4 text-[9px] font-black uppercase tracking-[0.2em] rounded-xl transition-all ${role === 'patient' ? 'bg-[#137fec] text-white shadow-xl shadow-[#137fec]/30 scale-105' : 'text-slate-500 hover:text-white'}`}
-                    >
-                        Patient
-                    </button>
+                {configError && (
+                    <div className="bg-red-500/20 border border-red-500/50 p-6 rounded-[2rem] mb-10 flex items-start gap-4 animate-pulse">
+                        <span className="material-icons text-red-500">warning</span>
+                        <div className="text-[11px] font-black text-white leading-relaxed tracking-widest">
+                            {configError}
+                            <div className="mt-3 text-red-400 font-bold lowercase">Vérifiez Firebase Console &gt; Settings</div>
+                        </div>
+                    </div>
+                )}
+
+                <div className="flex p-1.5 bg-black rounded-[2rem] mb-10 border border-white/10">
+                    <button type="button" onClick={() => setRole('radiologist')} className={`flex-1 py-4 text-[9px] font-black rounded-[1.5rem] transition-all ${role === 'radiologist' ? 'bg-[#137fec] text-white shadow-xl shadow-blue-500/20' : 'text-slate-500 hover:text-white'}`}>Specialist</button>
+                    <button type="button" onClick={() => setRole('patient')} className={`flex-1 py-4 text-[9px] font-black rounded-[1.5rem] transition-all ${role === 'patient' ? 'bg-[#137fec] text-white shadow-xl shadow-blue-500/20' : 'text-slate-500 hover:text-white'}`}>Patient</button>
                 </div>
 
-                {/* OAuth Buttons */}
-                <div className="grid grid-cols-3 gap-4 mb-8">
-                    {[
-                        { name: 'google', action: loginWithGoogle },
-                        { name: 'apple', action: loginWithApple },
-                        { name: 'linkedin', action: loginWithLinkedIn }
-                    ].map((provider) => (
-                        <button
-                            key={provider.name}
-                            type="button"
-                            onClick={provider.action}
-                            className="flex items-center justify-center py-4 bg-[#101922] border border-white/5 rounded-2xl hover:border-[#137fec]/50 transition-all group"
-                        >
-                            <Image
-                                src={`/logos/${provider.name}.svg`}
-                                alt={provider.name}
-                                width={22}
-                                height={22}
-                                className="group-hover:scale-110 transition-transform opacity-60 group-hover:opacity-100"
-                                onError={(e) => {
-                                    // Fallback if logo not found
-                                    (e.target as any).src = "https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png";
-                                }}
-                            />
-                        </button>
-                    ))}
-                </div>
-
-                <div className="relative flex items-center gap-4 mb-8">
-                    <div className="flex-1 h-px bg-white/5"></div>
-                    <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">or use email</span>
-                    <div className="flex-1 h-px bg-white/5"></div>
-                </div>
-
-                <form className="space-y-4" onSubmit={handleLogin}>
-                    <div className="space-y-2">
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] ml-2">Email</label>
-                        <input
-                            required
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full bg-[#101922] border-2 border-white/5 rounded-2xl p-4 text-white focus:outline-none focus:border-[#137fec] transition-all text-sm font-medium"
-                            placeholder="your@email.com"
-                        />
+                <form className="space-y-8" onSubmit={handleLogin}>
+                    <div className="space-y-3">
+                        <label className="text-[9px] font-black text-[#137fec] tracking-[0.4em] ml-2">Identity Hub</label>
+                        <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-black border-2 border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-[#137fec] transition-all text-sm font-bold placeholder:text-slate-800" placeholder="NAME@CLINIC.COM" />
                     </div>
 
-                    <div className="space-y-2">
-                        <label className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] ml-2">Password</label>
-                        <input
-                            required
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full bg-[#101922] border-2 border-white/5 rounded-2xl p-4 text-white focus:outline-none focus:border-[#137fec] transition-all text-sm font-medium"
-                            placeholder="••••••••"
-                        />
+                    <div className="space-y-3">
+                        <label className="text-[9px] font-black text-[#137fec] tracking-[0.4em] ml-2">Security Hash</label>
+                        <input required type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-black border-2 border-white/10 rounded-2xl p-5 text-white focus:outline-none focus:border-[#137fec] transition-all text-sm font-bold placeholder:text-slate-800" placeholder="••••••••" />
                     </div>
 
-                    <button
-                        disabled={loading}
-                        type="submit"
-                        className="w-full py-5 bg-[#137fec] text-white font-black text-[10px] uppercase tracking-[0.4em] rounded-2xl shadow-xl shadow-[#137fec]/30 hover:scale-[1.02] active:scale-95 transition-all mt-4 disabled:opacity-50"
-                    >
-                        {loading ? "AUTHORIZING..." : "ENTER WORKSPACE"}
+                    <button disabled={loading} type="submit" className="w-full py-6 bg-[#137fec] text-white font-black text-[11px] rounded-[1.5rem] shadow-2xl shadow-blue-500/40 hover:bg-white hover:text-black hover:scale-[1.02] active:scale-95 transition-all mt-4 disabled:opacity-50">
+                        {loading ? "VALIDATING..." : "AUTHORIZE TRANSMISSION"}
                     </button>
                 </form>
 
-                <p className="text-center text-slate-500 text-[10px] font-black uppercase tracking-widest pt-8">
-                    New Specialist?{' '}
-                    <Link href="/register" className="text-[#137fec] hover:underline ml-1">Register</Link>
+                <div className="mt-12 border-t border-white/5 pt-10">
+                    <button type="button" onClick={loginWithGoogle} className="w-full flex items-center justify-center gap-4 py-5 bg-black border-2 border-white/10 rounded-2xl hover:border-[#137fec] transition-all group">
+                        <Image src="/logos/google.svg" alt="Google" width={18} height={18} className="opacity-50 group-hover:opacity-100" />
+                        <span className="text-[9px] font-black text-slate-500 group-hover:text-white uppercase tracking-widest">Connect via Neural ID</span>
+                    </button>
+                </div>
+
+                <p className="text-center text-slate-500 text-[9px] font-black mt-10">
+                    Missing Clearing? <Link href="/register" className="text-[#137fec] hover:text-white transition-colors ml-2 underline">Establish Record</Link>
                 </p>
             </section>
         </main>

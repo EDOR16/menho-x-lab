@@ -12,13 +12,14 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID?.trim()
 };
 
-// TEST DE VÉRITÉ (À voir dans la console F12 du navigateur)
+// VÉRIFICATION CRITIQUE POUR LE DÉBOGAGE
 if (typeof window !== 'undefined') {
-    const key = firebaseConfig.apiKey;
+    const key = firebaseConfig.apiKey || "";
     if (!key) {
-        console.error("❌ ERREUR : La clé API est TOTALEMENT VIDE. Next.js ne lit pas votre fichier .env.local.");
+        console.error("🚨 CRITICAL: NEXT_PUBLIC_FIREBASE_API_KEY IS MISSING IN BROWSER CONTEXT!");
     } else {
-        console.log("✅ CLÉ DÉTECTÉE : Commence par " + key.substring(0, 5) + "...");
+        console.log(`🚀 Firebase Init: Key detected [${key.substring(0, 6)}...${key.substring(key.length - 4)}]`);
+        console.log(`🚀 Project ID: ${firebaseConfig.projectId}`);
     }
 }
 
